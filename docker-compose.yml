@@ -1,0 +1,21 @@
+# Tu propio VPS: apunta tu dominio a la máquina y crea un archivo .env con  DOMINIO=juego.tudominio.com
+services:
+  juego:
+    build: .
+    init: true
+    restart: unless-stopped
+    environment:
+      TRUST_PROXY: "1"
+      MAX_MATCHES: "4"
+    volumes:
+      - datos:/app/datos
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    command: caddy reverse-proxy --from ${DOMINIO:?Pon DOMINIO en el archivo .env} --to juego:8080
+    volumes:
+      - caddy:/data
+volumes:
+  datos:
+  caddy:

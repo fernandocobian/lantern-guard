@@ -1,0 +1,21 @@
+# Render: New > Blueprint > elige este repositorio.
+services:
+  - type: web
+    name: lantern-guard
+    runtime: docker
+    plan: free                  # gratis: se duerme a los 15 min y BORRA cuentas y progreso al reiniciar. Sirve para enseñarlo.
+    # Para jugar en serio cambia la línea de arriba por la de abajo y quita los # de "disk":
+    # plan: 0.5c-512mb
+    # disk:
+    #   name: datos
+    #   mountPath: /app/datos
+    #   sizeGB: 1
+    healthCheckPath: /salud
+    autoDeployTrigger: commit
+    envVars:
+      - key: TRUST_PROXY
+        value: "1"
+      - key: CLIENT_IP_HEADER   # Render está detrás de Cloudflare: esta cabecera trae la IP real
+        value: cf-connecting-ip
+      - key: MAX_MATCHES        # partidas a la vez. Una usa unos 120 MB: 1 en free, 2 en 0.5c-512mb, 6 en 1c-2g
+        value: "1"
