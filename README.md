@@ -1,55 +1,85 @@
-![Lantern Guard](tarjeta.jpg)
+<div align="center">
 
-# Lantern Guard
+<img src="tarjeta.jpg" alt="Lantern Guard: if the President falls, nothing else counts" width="100%">
 
-Juego táctico visto desde arriba. La **Lantern Guard** protege al Presidente; la **Ashen Court** viene a llevárselo.
-6 contra 6 online con rangos, y rondas, Conquista, misiones y campaña contra bots. Windows y navegador. El juego está en inglés.
+### Get the President out alive. Or be the ones who take him.
 
-| | |
+A free top-down tactical shooter. 6 v 6 online, or solo against bots.
+
+<a href="https://github.com/fernandocobian/lantern-guard/releases/latest/download/LanternGuard_Windows.zip"><img src="download_windows.png" alt="Download for Windows" width="380"></a>
+<a href="https://lantern-guard.onrender.com"><img src="play_browser.png" alt="Play in your browser" width="380"></a>
+
+<sub>Mouse and keyboard. The browser version can take about a minute to wake up.</sub>
+
+<img src="gameplay.webp" alt="Firefights in the hospital, the hotel, the presidential plane and the Residence" width="100%">
+
+</div>
+
+## Pick a side
+
+| Lantern Guard | Ashen Court |
 |---|---|
-| ![Hospital](captura_hospital.jpg) | ![Hackeo](captura_hack.jpg) |
-| ![Mapas](captura_maps.jpg) | ![Marcador](captura_scoreboard.jpg) |
+| Shield the President with your body, clear the route and get him to the exit. | Cut the power, hack the terminals, interrogate the officials and capture him. |
 
-## Qué hay aquí
+Play as a Bodyguard, Assault, Recon, Medic, Support or Commander.
 
-| Archivo | Contenido |
+## Ways to play
+
+- **Online 6 v 6:** jump into a Quick Match, where bots fill the empty slots, play privately with friends, or go Ranked with 12 real players.
+- **Escort rounds:** secure areas, then break out with the President. The exit can change mid-round.
+- **Conquest:** the attackers push line by line until they reach him.
+- **Missions and campaign:** command a whole squad, or take control of one agent yourself.
+
+## Five places to defend
+
+The **Residence**, the **Imperial Summit** hotel, **San Gabriel Hospital**, **Presidential Flight** and **Lake Lodge**. Every one has at least two floors, joined by stairs, and some have elevators too.
+
+| Hold the operating room until the surgery ends | Hack your way through the plane |
 |---|---|
-| `juego.zip` | Proyecto de Godot 4.4.1. `LEEME.txt` explica cada sistema |
-| `servidor.zip` | Servidor (Node 22), página web y herramientas para construir |
-| `Dockerfile`, `render.yaml` | Para desplegarlo en Render |
+| ![Agents guarding the President during surgery](captura_hospital.jpg) | ![Hacking a terminal inside the plane](captura_hack.jpg) |
+| **Choose your map and your side** | **Live scoreboard** |
+| ![Map selection screen](captura_maps.jpg) | ![Scoreboard with every player's stats](captura_scoreboard.jpg) |
 
-Para actualizar el juego, sube el `juego.zip` nuevo encima del anterior y publica una versión.
+## Install on Windows
 
-## Publicar una versión (y que todos se actualicen)
+1. [Download the zip](https://github.com/fernandocobian/lantern-guard/releases/latest/download/LanternGuard_Windows.zip) and extract it.
+2. Open `LanternGuard.exe`.
+3. If Windows shows a blue warning, choose **More info > Run anyway**. It appears because the game isn't code-signed.
 
-En GitHub: **Actions > Publicar versión > Run workflow**, escribe el número (`1.0.0` la primera vez, luego `1.1.0`, `1.2.0`…) y listo.
-En unos minutos aparece en *Releases* con `LanternGuard_Windows.zip`.
+**To play online:** choose *Play online* and enter `lantern-guard.onrender.com`.
 
-Quien tenga el juego verá el aviso en el menú la próxima vez que lo abra: descarga unos 18 MB, comprueba la huella, se reinicia y conserva su progreso. Si la versión nueva no arranca dos veces seguidas, vuelve sola a la anterior.
+The game checks for new versions when it opens and offers to update itself.
 
-- La copia que se reparte tiene que salir de *Releases*: ahí se graba de qué repositorio se actualiza.
-- Servidor y juego hablan el mismo protocolo: publica la versión y deja que Render despliegue el mismo commit.
+> The online server is a test server. Accounts and online progress can be reset.
 
-## Ponerlo online en Render
+## Controls
 
-1. En [Render](https://dashboard.render.com): **New > Blueprint** y elige este repositorio. `render.yaml` ya lo configura todo.
-2. Al terminar, abre la dirección `https://….onrender.com`: se juega ahí mismo. En el .exe, esa dirección se escribe en *Play online*.
-3. Cada `git push` a `main` vuelve a desplegar.
+| Key | Action | Key | Action |
+|---|---|---|---|
+| `W A S D` | Move | `Left mouse` | Fire |
+| `Shift` | Sprint | `Right mouse` | Aim |
+| `C` | Crouch | `Q` | Reload |
+| `X` | Dodge | `G` | Flashbang |
+| `E` | Doors, stairs, revive | `R` / `T` | Class / role ability |
+| `1` to `4` | Orders to the President | `Tab` | Scoreboard |
 
-**Plan gratis:** sirve para enseñarlo. Se duerme tras 15 minutos sin nadie, tarda cerca de un minuto en despertar y **borra cuentas y progreso** cada vez que se reinicia, porque no tiene disco.
-**Para jugar en serio:** en `render.yaml` cambia el plan a `0.5c-512mb` y quita los `#` del bloque `disk`. Es de pago; mira el precio en Render antes.
+The full list is in the game, under **Settings > Controls**.
 
-Al desplegar se cortan las partidas en curso.
+<details>
+<summary><b>En español</b></summary>
+<br>
 
-## Probarlo en tu PC
+Juego táctico gratis, visto desde arriba. Protege al Presidente con la **Lantern Guard** o captúralo con la **Ashen Court**, en partidas 6 contra 6 online o contra bots. Los textos del juego están en inglés.
 
-Descomprime los dos `.zip` en la misma carpeta y, con Node.js 22:
+- [Descargar para Windows](https://github.com/fernandocobian/lantern-guard/releases/latest/download/LanternGuard_Windows.zip): descomprime el archivo y abre `LanternGuard.exe`. Si sale un aviso azul, elige **Más información > Ejecutar de todas formas**.
+- [Jugar en el navegador](https://lantern-guard.onrender.com): puede tardar cerca de un minuto en despertar.
 
-```
-node herramientas/construir.mjs
-cd servidor && npm ci && npm start        # http://localhost:8080
-```
+</details>
 
-## Licencias
+## Found a bug?
 
-Ver `LICENCIAS.md`. El código y el arte del juego no llevan licencia abierta: que el repositorio sea público permite verlo, no reutilizarlo.
+[Tell us here](https://github.com/fernandocobian/lantern-guard/issues/new) what happened and on which map. A screenshot helps a lot.
+
+---
+
+<sub>Made with Godot 4.4.1. All places, organizations and characters in the story are fictional. The code is public to read, not to reuse. [Third-party licenses](LICENCIAS.md) · [Guía para publicar versiones](COMO_PUBLICAR.md)</sub>
