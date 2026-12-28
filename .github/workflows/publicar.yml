@@ -1,0 +1,63 @@
+name: Publicar versión
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Número nuevo, por ejemplo 1.1.0"
+        required: true
+permissions:
+  contents: write
+concurrency: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      MOTOR: 4.4.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Desempacar
+        run: unzip -q -o juego.zip && unzip -q -o servidor.zip
+      - name: Número de versión
+        env:
+          PEDIDA: ${{ inputs.version }}
+        run: |
+          V="${PEDIDA:-$GITHUB_REF_NAME}"; V="${V#v}"
+          echo "V=$V" >> "$GITHUB_ENV"
+          node herramientas/version.mjs "$V" "https://github.com/$GITHUB_REPOSITORY/releases"
+      - uses: actions/cache@v4
+        with:
+          path: ~/plantillas
+          key: plantillas-${{ env.MOTOR }}
+      - name: Motor y plantilla de Windows
+        run: |
+          node servidor/preparar.mjs
+          mkdir -p ~/plantillas
+          if [ ! -f ~/plantillas/windows_release_x86_64.exe ]; then
+            curl -fsSL -o /tmp/p.tpz "https://github.com/godotengine/godot/releases/download/$MOTOR-stable/Godot_v$MOTOR-stable_export_templates.tpz"
+            unzip -j -o /tmp/p.tpz templates/windows_release_x86_64.exe templates/version.txt -d ~/plantillas
+          fi
+          D=~/.local/share/godot/export_templates/$MOTOR.stable; mkdir -p "$D"; cp ~/plantillas/* "$D/"
+          python3 herramientas/icono_exe.py "$D/windows_release_x86_64.exe" marca/icono.ico
+      - name: Construir
+        run: |
+          node herramientas/construir.mjs
+          mkdir -p salida/LanternGuard
+          servidor/godot --headless --path juego --export-release Windows "$PWD/salida/LanternGuard/LanternGuard.exe"
+          servidor/godot --headless --path juego --export-pack Windows "$PWD/salida/lantern-guard.pck"
+          test -s salida/LanternGuard/LanternGuard.exe
+          node herramientas/ficha.mjs salida/lantern-guard.pck "$MOTOR" > salida/version.json
+          cat salida/version.json
+          (cd salida && zip -qr LanternGuard_Windows.zip LanternGuard)
+          zip -qr salida/LanternGuard_Servidor.zip servidor -x "servidor/godot" "servidor/node_modules/*" "servidor/datos/*"
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$V" --target "$GITHUB_SHA" --title "Lantern Guard $V" --generate-notes \
+            salida/LanternGuard_Windows.zip salida/LanternGuard_Servidor.zip salida/lantern-guard.pck salida/version.json
+ 
