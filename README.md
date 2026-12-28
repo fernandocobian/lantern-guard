@@ -1,4 +1,4 @@
-![Lantern Guard](marca/tarjeta.jpg)
+![Lantern Guard](tarjeta.jpg)
 
 # Lantern Guard
 
@@ -7,29 +7,18 @@ Juego táctico visto desde arriba. La **Lantern Guard** protege al Presidente; l
 
 | | |
 |---|---|
-| ![Hospital](marca/capturas/hospital.jpg) | ![Hackeo](marca/capturas/hack.jpg) |
-| ![Mapas](marca/capturas/maps.jpg) | ![Marcador](marca/capturas/scoreboard.jpg) |
+| ![Hospital](captura_hospital.jpg) | ![Hackeo](captura_hack.jpg) |
+| ![Mapas](captura_maps.jpg) | ![Marcador](captura_scoreboard.jpg) |
 
 ## Qué hay aquí
 
-| Carpeta | Contenido |
+| Archivo | Contenido |
 |---|---|
-| `juego/` | Proyecto de Godot 4.4.1. `LEEME.txt` explica cada sistema |
-| `servidor/` | Cuentas, matchmaking, partidas y la página web (Node 22). Detalles en `servidor/LEEME.md` |
-| `herramientas/` | Construir, poner versión e icono |
-| `marca/` | Icono, tarjeta social y capturas |
+| `juego.zip` | Proyecto de Godot 4.4.1. `LEEME.txt` explica cada sistema |
+| `servidor.zip` | Servidor (Node 22), página web y herramientas para construir |
+| `Dockerfile`, `render.yaml` | Para desplegarlo en Render |
 
-## Subirlo a GitHub
-
-1. Crea en GitHub un repositorio **público** y vacío llamado `lantern-guard`. Tiene que ser público para que el juego pueda descargar sus actualizaciones.
-2. En esta carpeta:
-
-```
-git remote add origin https://github.com/TU-USUARIO/lantern-guard.git
-git push -u origin main
-```
-
-3. En la portada del repositorio: *Settings > General > Social preview* y sube `marca/tarjeta.jpg`.
+Para actualizar el juego, sube el `juego.zip` nuevo encima del anterior y publica una versión.
 
 ## Publicar una versión (y que todos se actualicen)
 
@@ -54,10 +43,11 @@ Al desplegar se cortan las partidas en curso.
 
 ## Probarlo en tu PC
 
+Descomprime los dos `.zip` en la misma carpeta y, con Node.js 22:
+
 ```
 node herramientas/construir.mjs
 cd servidor && npm ci && npm start        # http://localhost:8080
-npm test                                  # pruebas del servidor
 ```
 
 ## Licencias

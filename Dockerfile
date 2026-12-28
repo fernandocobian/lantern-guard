@@ -1,24 +1,21 @@
 # 1) empaqueta los datos del juego con el motor oficial
 FROM node:22-bookworm-slim AS datos
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libfontconfig1 && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libfontconfig1 unzip && rm -rf /var/lib/apt/lists/*
 WORKDIR /obra
-COPY servidor/preparar.mjs servidor/
-RUN node servidor/preparar.mjs
-COPY herramientas herramientas
-COPY servidor/web servidor/web
-COPY juego juego
+COPY juego.zip servidor.zip ./
+RUN unzip -q juego.zip && unzip -q servidor.zip
 RUN node herramientas/construir.mjs
 
 # 2) el servidor: cuentas, matchmaking, partidas y la página
 FROM node:22-bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libfontconfig1 && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-COPY servidor/package.json servidor/package-lock.json ./
+COPY --from=datos /obra/servidor/package.json /obra/servidor/package-lock.json ./
 RUN npm ci --omit=dev
 COPY --from=datos /obra/servidor/godot ./godot
 COPY --from=datos /obra/servidor/web ./web
-COPY servidor/src ./src
-COPY herramientas/entrada.sh /entrada.sh
+COPY --from=datos /obra/servidor/src ./src
+COPY --from=datos /obra/herramientas/entrada.sh /entrada.sh
 RUN chmod 755 /entrada.sh && mkdir -p /app/datos && chown node:node /app/datos
 ENV PORT=8080
 EXPOSE 8080
