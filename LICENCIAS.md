@@ -1,7 +1,7 @@
 # Licencias de terceros
 
 - **Godot Engine 4.4.1**: MIT. https://godotengine.org/license
-- **Barlow Condensed** (tipografía): SIL Open Font License 1.1. Texto en `fuentes/LICENCIA_OFL.txt`, dentro de `juego.zip`
+- **Barlow Condensed** (tipografía): SIL Open Font License 1.1. Texto en `fuentes/LICENCIA_OFL.txt`, dentro de `juego_1.zip`
 - **Voces de radio**: sintetizadas con Kokoro, Apache 2.0
 - **ws** (WebSocket para Node): MIT
 

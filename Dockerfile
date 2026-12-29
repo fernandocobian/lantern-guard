@@ -2,8 +2,9 @@
 FROM node:22-bookworm-slim AS datos
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libfontconfig1 unzip && rm -rf /var/lib/apt/lists/*
 WORKDIR /obra
-COPY juego.zip servidor.zip ./
-RUN unzip -q juego.zip && unzip -q servidor.zip
+# el juego viene en dos partes: GitHub no deja subir desde la página archivos de 25 MB
+COPY juego*.zip servidor.zip ./
+RUN if [ -f juego_1.zip ] && [ -f juego_2.zip ]; then unzip -q -o juego_1.zip && unzip -q -o juego_2.zip; else unzip -q -o juego.zip; fi && unzip -q -o servidor.zip
 RUN node herramientas/construir.mjs
 
 # 2) el servidor: cuentas, matchmaking, partidas y la página

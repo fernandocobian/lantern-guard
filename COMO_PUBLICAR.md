@@ -4,15 +4,15 @@
 
 | Archivo | Contenido |
 |---|---|
-| `juego.zip` | Proyecto de Godot 4.4.1. `LEEME.txt` explica cada sistema |
+| `juego_1.zip`, `juego_2.zip` | Proyecto de Godot 4.4.1 en dos partes (código y arte; sonidos). `LEEME.txt` explica cada sistema |
 | `servidor.zip` | Servidor (Node 22), página web y herramientas para construir |
 | `Dockerfile`, `render.yaml` | Para desplegarlo en Render |
 
-Para actualizar el juego, sube el `juego.zip` nuevo encima del anterior y publica una versión.
+Para actualizar el juego, sube todo lo demás primero y `juego_1.zip` de último: al llegar ese archivo se publica la versión sola.
 
 ## Publicar una versión (y que todos se actualicen)
 
-En GitHub: **Actions > Publicar versión > Run workflow**, escribe el número (`1.0.0` la primera vez, luego `1.1.0`, `1.2.0`…) y listo.
+Se publica sola al subir `juego_1.zip`. Si hace falta a mano, en GitHub: **Actions > Publicar versión > Run workflow**, sin escribir nada.
 En unos minutos aparece en *Releases* con `LanternGuard_Windows.zip`.
 
 Quien tenga el juego verá el aviso en el menú la próxima vez que lo abra: descarga unos 18 MB, comprueba la huella, se reinicia y conserva su progreso. Si la versión nueva no arranca dos veces seguidas, vuelve sola a la anterior.
@@ -33,7 +33,7 @@ Al desplegar se cortan las partidas en curso.
 
 ## Probarlo en tu PC
 
-Descomprime los dos `.zip` en la misma carpeta y, con Node.js 22:
+Descomprime los tres `.zip` en la misma carpeta y, con Node.js 22:
 
 ```
 node herramientas/construir.mjs

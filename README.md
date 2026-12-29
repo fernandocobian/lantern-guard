@@ -1,122 +1,101 @@
 <div align="center">
 
-<img src="tarjeta.jpg" alt="Lantern Guard: if the President falls, nothing else counts" width="100%">
+<a href="https://lantern-guard.onrender.com"><img src="portada.webp" alt="Lantern Guard. Get the President out alive, or be the ones who take him." width="100%"></a>
 
-### Get the President out alive. Or be the ones who take him.
+### Twelve people. One President. Nobody agrees on where he should be.
 
-A free top-down tactical shooter. 6 v 6 online, or solo against bots.
+**Free top-down tactical shooter.** Play 6 v 6 online, or alone against bots.
 
 <a href="https://github.com/fernandocobian/lantern-guard/releases/latest/download/LanternGuard_Windows.zip"><img src="download_windows.png" alt="Download for Windows" width="380"></a>
 <a href="https://lantern-guard.onrender.com"><img src="play_browser.png" alt="Play in your browser" width="380"></a>
 
 <sub>Mouse and keyboard. The browser version can take about a minute to wake up.</sub>
 
-<img src="gameplay.webp" alt="Firefights in the hospital, the hotel, the presidential plane and the Residence" width="100%">
+<img src="gameplay.webp" alt="Hostage rescue, the President's surgery, a street war, a fight inside the presidential plane and a deathmatch" width="100%">
+
+<sub>All of it recorded in the game.</sub>
 
 </div>
 
-## Pick a side
+## Pick your night
 
-| Lantern Guard | Ashen Court |
-|---|---|
-| Shield the President with your body, clear the route and get him to the exit. | Cut the power, hack the terminals, interrogate the officials and capture him. |
+<table>
+<tr>
+<td width="50%" valign="top"><img src="mode_res.jpg" alt="Hostage Rescue"><br>Three hostages inside, six officers outside. Look under the doors, pick a way in, and check your fire: kill a hostage and you lose the round.</td>
+<td width="50%" valign="top"><img src="mode_escort.jpg" alt="Escort"><br>Shield the President with your body, clear the route and get him to the car. The exit can change halfway.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="mode_city.jpg" alt="City Under Siege"><br><b>Rebuilt in 2.0.</b> Police against a gang. Breach houses, win over the neighbors and stop the bank job, with trucks and helicopters.</td>
+<td width="50%" valign="top"><img src="mode_gala.jpg" alt="The Gala"><br>You command four squads and two dogs. Search the guests, find the infiltrator, then hit every room at once in the dark.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="mode_deathmatch.jpg" alt="Team Deathmatch"><br>First to 50. Every weapon is free, and killstreaks bring dogs, helicopters and blackouts.</td>
+<td width="50%" valign="top"><img src="mode_domination.jpg" alt="Domination"><br>Hold zones A, B and C, even aboard the presidential plane in flight.</td>
+</tr>
+</table>
 
-You only see what your agent sees, plus a small area around each teammate. Stay together, listen to the radio and watch the dark.
+There is also **Conquest**, **Operations**, squad **Missions** and a five-night **Campaign** with a traitor in the room, where whoever falls does not come back.
 
-Play as a Bodyguard, Assault, Recon, Medic, Support or Commander. Level up to unlock headgear, uniforms and vests, and wear them online.
+## Why it feels different
 
-## Ways to play
+- **You only see what your agent sees.** Walls, doors and darkness hide everything else.
+- **Two sides, two jobs.** Lantern Guard protects. Ashen Court cuts the power, hacks the terminals and takes what it came for.
+- **Real buildings.** A residence, a hotel, a hospital, a lodge and a plane in flight, on two or three floors with stairs, elevators and people who panic.
+- **Nobody has to wait.** Bots fill the empty places online, and every mode also works offline against them.
+- **50 levels, 10 ranks.** Weapon finishes, uniforms, titles and badges. Looks only: nothing you unlock gives an advantage online.
 
-- **Online 6 v 6:** jump into a Quick Match, where bots fill the empty slots, play privately with friends, or go Ranked with 12 real players. Team Deathmatch and Domination have their own queues. Everyone starts with a pistol and earns money to buy better weapons and suppressors.
-- **Escort rounds:** secure areas, then break out with the President. The exit can change mid-round.
-- **Team Deathmatch:** no President, just two teams racing to 50 eliminations. You're back in the fight 4 seconds after you fall.
-- **Domination:** hold zones A, B and C to score. First team to 150 wins.
-- **Conquest:** the attackers push line by line until they reach him.
+## Play in two minutes
 
-### Killstreaks, and a way to stop each one
+1. [Download the zip](https://github.com/fernandocobian/lantern-guard/releases/latest/download/LanternGuard_Windows.zip), extract it and open `LanternGuard.exe`.
+2. If Windows shows a blue warning, choose **More info > Run anyway**. It appears because the game isn't code-signed.
+3. Press **Start here** for a first mission, or **Online** to jump into a match.
 
-Earn them with eliminations in a row, or by taking zones. Press `K`.
+Playing with friends? Create a lobby, press **Copy invite** and send the link. They can join from the browser.
 
-| Streak | Lantern Guard | Ashen Court |
-|---|---|---|
-| **3** | Camera Sweep | Fake Radio |
-| **5** | K9 Unit | Disguise |
-| **7** | Air Support | Blackout |
-| **8** | Reaction Force | Breach Team |
+The game updates itself. The online server is a small test server, so the first connection can take about a minute.
 
-The shop sells the answer: Signal Jammer, Dog Whistle, Night Vision and Flare Launcher. End a long streak and you get paid for it.
-
-- **City Under Siege (new):** build a base and fight for the neighborhood, as the police or the gang.
-- **The Gala:** a story in four stages, commanded by squads.
-- **Missions and campaign:** command a whole squad, or take control of one agent yourself.
-
-## Five places to defend
-
-The **Residence**, the **Imperial Summit** hotel, **San Gabriel Hospital**, **Presidential Flight** and **Lake Lodge**. Every one has at least two floors, joined by stairs, and some have elevators too. **The Neighborhood** is the home of City Under Siege.
-
-| Hold the operating room until the surgery ends | Hack your way through the plane |
-|---|---|
-| ![Agents guarding the President during surgery](captura_hospital.jpg) | ![Hacking a terminal inside the plane](captura_hack.jpg) |
-| **Choose a map, then a mode** | **Live scoreboard** |
-| ![Map selection screen](captura_maps.jpg) | ![Scoreboard with every player's stats](captura_scoreboard.jpg) |
-
-## Install on Windows
-
-1. [Download the zip](https://github.com/fernandocobian/lantern-guard/releases/latest/download/LanternGuard_Windows.zip) and extract it.
-2. Open `LanternGuard.exe`.
-3. If Windows shows a blue warning, choose **More info > Run anyway**. It appears because the game isn't code-signed.
-
-**To play online:** choose *Play online*. The game connects by itself, and the first connection can take about a minute.
-
-The game checks for new versions when it opens and offers to update itself.
-
-> The online server is a test server. Accounts and online progress can be reset.
-
-## New in 1.6: City Under Siege
-
-A new real-time strategy mode. City Police against The Rust Kings, on open streets. You can play either side against the computer.
-
-- **Build a base:** barracks, an engineering bay for upgrades, a motor pool for attack and support trucks, and a helipad.
-- **Take the streets:** nine zones pay cash and fuel. Hold more than the other side, or destroy their base.
-- **Fight with your head:** cover, suppression, flanking, retreat, and squads that level up.
-- **Eleven kinds of units per side:** engineers, patrols, SWAT, gunners, snipers, search dogs or firebombers, cars, trucks and helicopters.
-
-**Changed in 1.6.1:** you now choose the map first and then the mode. Each map shows only the modes you can play there.
-
-## New in 1.5: The Gala
-
-A new single-player story at the Grand hotel. You don't control one soldier: you command four squads and two search dogs.
-
-- **Doors open:** guests line up at the entrance. The dog sniffs, the detector beeps, the list doesn't match. You decide: let them in, search them or detain them.
-- **Find the infiltrator:** question people, collect clues and stop the right guest. The K9 unit searches the hotel for what they hid.
-- **Lights out:** pause, plan a way in for each squad (doors, wall charges, air vents, ropes from the roof) and hit every room at once.
-- **Get him out:** the garage or the front door. Send someone to look first, because one look can be wrong. A boss blocks the car, so you beat him or nobody leaves. Then watch the whole night again on the floor plan.
-
-**Added in 1.5.1:** trouble inside the hotel while guests arrive (fights, forgotten bags, people climbing in), and a guide by Holt during your first night. You can turn it off.
-
-## New in 1.4
-
-- **Operations**: ten missions, two for each map. The attackers break in, open up and carry something, or someone, out. You always come back to the fight.
-- **Dignitaries and access card** in Escort: rescue or capture one person each round, and mind who carries the card that opens every locked door.
-- **Bulletproof vests**: buy one, and watch for the moment it breaks.
-- **Invite link**: create a lobby, press **Copy invite** and send it to a friend.
-- Brighter maps, with a brightness setting.
-- A new shop: one section at a time, every option explained, and a **Buy for me** button.
-
-## Controls
+<details>
+<summary><b>Controls</b></summary>
+<br>
 
 | Key | Action | Key | Action |
 |---|---|---|---|
 | `W A S D` | Move | `Left mouse` | Fire |
 | `Shift` | Sprint | `Right mouse` | Aim |
-| `C` | Crouch | `R` | Reload |
+| `C` | Crouch: furniture stops bullets | `R` | Reload |
 | `Space` | Dodge | `G` | Flashbang |
-| `E` | Doors, stairs, revive, have the President follow you | `Q` / `T` | Class / role ability |
+| `E` | Doors, stairs, revive, hostages, President | `Q` / `T` | Class / role ability |
 | `1` to `4` | Orders to the President | `Tab` | Scoreboard |
-| `B` | Buy, in Deathmatch and Domination | `Esc` | Menu and settings |
-| `K` | Use your killstreak | `C` | Crouch: furniture stops bullets |
+| `B` | Class, weapons and gear | `K` | Use your killstreak |
 
-Every key can be changed in the game, under **Settings > Controls**. Prefer the old layout? Pick **Classic** there.
+Every key can be changed under **Settings > Controls**.
+
+</details>
+
+## New in 2.2
+
+- **The campaign has scenes now.** The first two Lantern Guard nights open, turn and close with short voiced scenes, and they change with who you lost and what you decided.
+- **Someone in your ear.** Theo Marlow watches the cameras, tells you what to do next, reacts to what you did and remembers last night. You can turn him off in Settings.
+
+## New in 2.1
+
+One click **Quick play**, new voiced mission intros with people in them, a cleaner screen, tips that arrive on time and real gameplay on every mode card.
+
+## New in 2.0
+
+**City Under Siege, rebuilt around the neighborhood:** fight from inside any house, breach from several sides at once, bring buildings down, win over the neighbors, collect from the shops, stop the bank job, save your wounded and choose how each squad grows.
+
+<details>
+<summary><b>Earlier versions</b></summary>
+<br>
+
+- **1.9:** Hostage Rescue, live leveling online, accounts that stay, big class cards and a new menu.
+- **1.7:** a new combat screen, a countdown to the next objective, and a free loadout in Team Deathmatch and Domination.
+- **1.6:** City Under Siege, a real-time strategy mode.
+- **1.5:** The Gala, a story in four stages.
+- **1.4:** Operations, dignitaries, access cards, bulletproof vests and invite links.
+
+</details>
 
 <details>
 <summary><b>En español</b></summary>
@@ -129,9 +108,9 @@ Juego táctico gratis, visto desde arriba. Protege al Presidente con la **Lanter
 
 </details>
 
-## Found a bug?
+## Tell us what you think
 
-[Tell us here](https://github.com/fernandocobian/lantern-guard/issues/new) what happened and on which map. A screenshot helps a lot.
+Found a bug, or want a new mode? [Write it here](https://github.com/fernandocobian/lantern-guard/issues/new). A screenshot helps a lot. If you had a good time, leave a ⭐ so other players can find it.
 
 ---
 
