@@ -1,12 +1,14 @@
 name: Publicar versión
 on:
   push:
+    branches: [main]
+    paths: ["juego_1.zip", ".github/workflows/publicar.yml"]   # se sube de último: con eso se publica solo
     tags: ["v*.*.*"]
   workflow_dispatch:
     inputs:
       version:
-        description: "Número nuevo, por ejemplo 1.1.0"
-        required: true
+        description: "Déjalo vacío: usa el número que trae el juego"
+        required: false
 permissions:
   contents: write
 concurrency: publicar
@@ -21,19 +23,29 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Desempacar
-        run: unzip -q -o juego.zip && unzip -q -o servidor.zip
+        run: if [ -f juego_1.zip ] && [ -f juego_2.zip ]; then unzip -q -o juego_1.zip && unzip -q -o juego_2.zip; else unzip -q -o juego.zip; fi && unzip -q -o servidor.zip
       - name: Número de versión
+        id: v
         env:
           PEDIDA: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          V="${PEDIDA:-$GITHUB_REF_NAME}"; V="${V#v}"
+          V="$PEDIDA"
+          if [ -z "$V" ] && [ "$GITHUB_REF_TYPE" = tag ]; then V="$GITHUB_REF_NAME"; fi
+          if [ -z "$V" ]; then V="$(sed -n 's/^const NUMERO := "\(.*\)"$/\1/p' juego/scripts/version.gd)"; fi
+          V="${V#v}"
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::Número de versión raro: $V"; exit 1; }
+          if gh release view "v$V" >/dev/null 2>&1; then echo "::notice::La $V ya está publicada"; echo "nueva=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "nueva=si" >> "$GITHUB_OUTPUT"
           echo "V=$V" >> "$GITHUB_ENV"
           node herramientas/version.mjs "$V" "https://github.com/$GITHUB_REPOSITORY/releases"
       - uses: actions/cache@v4
+        if: steps.v.outputs.nueva == 'si'
         with:
           path: ~/plantillas
           key: plantillas-${{ env.MOTOR }}
       - name: Motor y plantilla de Windows
+        if: steps.v.outputs.nueva == 'si'
         run: |
           node servidor/preparar.mjs
           mkdir -p ~/plantillas
@@ -44,6 +56,7 @@ jobs:
           D=~/.local/share/godot/export_templates/$MOTOR.stable; mkdir -p "$D"; cp ~/plantillas/* "$D/"
           python3 herramientas/icono_exe.py "$D/windows_release_x86_64.exe" marca/icono.ico
       - name: Construir
+        if: steps.v.outputs.nueva == 'si'
         run: |
           node herramientas/construir.mjs
           mkdir -p salida/LanternGuard
@@ -55,9 +68,11 @@ jobs:
           (cd salida && zip -qr LanternGuard_Windows.zip LanternGuard)
           zip -qr salida/LanternGuard_Servidor.zip servidor -x "servidor/godot" "servidor/node_modules/*" "servidor/datos/*"
       - name: Publicar
+        if: steps.v.outputs.nueva == 'si'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v$V" --target "$GITHUB_SHA" --title "Lantern Guard $V" --generate-notes \
+          awk '/^## New in /{n=1} /^<details>/{if(n)exit} n' README.md > notas.md
+          test -s notas.md || echo "Lantern Guard $V" > notas.md
+          gh release create "v$V" --target "$GITHUB_SHA" --title "Lantern Guard $V" --notes-file notas.md \
             salida/LanternGuard_Windows.zip salida/LanternGuard_Servidor.zip salida/lantern-guard.pck salida/version.json
- 
