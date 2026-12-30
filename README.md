@@ -50,7 +50,7 @@ There is also **Conquest**, **Operations**, squad **Missions** and a five-night 
 2. If Windows shows a blue warning, choose **More info > Run anyway**. It appears because the game isn't code-signed.
 3. Press **Start here** for a first mission, or **Online** to jump into a match.
 
-Playing with friends? Create a lobby, press **Copy invite** and send the link. They can join from the browser.
+Playing with friends? In **Online**, press **Create party**, then **Copy invite**, and send the link. They can join from the browser. Want a match just for your group? Use **Create lobby**.
 
 The game updates itself. The online server is a small test server, so the first connection can take about a minute.
 
@@ -71,6 +71,34 @@ The game updates itself. The online server is a small test server, so the first 
 Every key can be changed under **Settings > Controls**.
 
 </details>
+
+## New in 2.5
+
+- **A new online lobby.** Your detail waits in the garage beside the President's convoy. Pick the operation, see who is with you, check the orders of the day and press Deploy.
+- **A real waiting room.** Lantern Guard on one side, Ashen Court on the other, and the actual floor plan of the building between them.
+- **Real footsteps.** Soft steps that change on carpet, hard floor and grass, at a walking pace.
+- **Faster Deathmatch and Domination.** Both now play on a single floor with the stairs taped off, so the next fight is always close.
+- **Smarter teammates.** Bots no longer bunch up: pairs start from different rooms, take different routes and cover the doors around an objective.
+
+## New in 2.4
+
+- **Parties.** Bring up to five friends with a code or a link. You search together, land on the same team and stay together after the match. Ranked takes parties of two, and XP counts.
+- **Keep the team.** Liked the strangers you just played with? One button turns them into your party. Private lobbies reopen with the same code, map and mode.
+- **Daily and weekly challenges.** Three a day and one a week, the same for everyone. Swap one a day if you don't like it.
+
+## New in 2.3.1
+
+- **A fairer first mission.** The President's agents now go in with him, and the camera follows.
+- **Waves end.** On the plane, the last attacker no longer takes hostages forever, and anyone hiding shows up on the map.
+- **Safer saves.** The game keeps a second copy of your progress and goes back to it if the file gets damaged.
+- Clear message when a browser can't run the game, voices at an even volume, and F9 shows your FPS.
+
+## New in 2.3
+
+- **The Playbook.** Pick three plays before each mission: send a body double, lock the President in a safe room, cut the lights, slip a spy inside or blow a wall open. Eight plays per side, won by what you do, and they turn gold when you win with them.
+- It replaces the old skill tree. No more "+5%": every play changes something you can see on the map.
+
+<img src="playbook.jpg" alt="The Playbook: three plays for the night" width="800">
 
 ## New in 2.2
 
